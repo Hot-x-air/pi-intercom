@@ -1,6 +1,6 @@
 {
   "name": "pi-intercom",
-  "version": "0.19.0",
+  "version": "0.19.0-headless.1",
   "license": "MIT",
   "type": "module",
   "main": "index.ts",
@@ -10,6 +10,8 @@
   "files": [
     "attachment-freshness.ts",
     "cli.mjs",
+    "FORK.md",
+    "reproduce.mjs",
     "cli.ts",
     "cross-machine-discovery.ts",
     "cross-machine-envelope.ts",
