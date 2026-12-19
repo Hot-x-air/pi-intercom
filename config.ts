@@ -73,6 +73,9 @@ export interface IntercomConfig {
    */
   noWakeDelayMs?: number;
 
+  /** Opt in to bounded native follow-ups for busy headless sends. Asks still reject immediately. */
+  headlessFollowUp: boolean;
+
   /** Optional custom status suffix shown after automatic lifecycle status */
   status?: string;
 
@@ -110,6 +113,7 @@ const defaults: IntercomConfig = {
   confirmSend: false,
   inboundTrigger: "always",
   busyDelivery: "steer",
+  headlessFollowUp: false,
   enabled: true,
   replyHint: true,
   toolExposure: "direct",
@@ -204,6 +208,13 @@ export function loadConfig(): IntercomConfig {
         throw new Error(`"noWakeDelayMs" must be a non-negative integer number of milliseconds`);
       }
       config.noWakeDelayMs = value;
+    }
+
+    if (Object.hasOwn(parsedConfig, "headlessFollowUp")) {
+      if (typeof parsedConfig.headlessFollowUp !== "boolean") {
+        throw new Error('"headlessFollowUp" must be a boolean');
+      }
+      config.headlessFollowUp = parsedConfig.headlessFollowUp;
     }
 
     if (Object.hasOwn(parsedConfig, "replyHint")) {
