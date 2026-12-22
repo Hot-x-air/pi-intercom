@@ -1,6 +1,6 @@
 # Opt-in busy headless follow-ups
 
-This owner-maintained fork starts from pi-intercom v0.18.1. Upstream issue: https://github.com/nicobailon/pi-intercom/issues/208.
+This owner-maintained fork is our one patch carried on upstream pi-intercom, ported onto v0.20.0 on 2026-12-22 (it began on v0.18.1). The package version stays upstream's; identify an install by its pinned commit. Upstream issue: https://github.com/nicobailon/pi-intercom/issues/208.
 
 Set `headlessFollowUp: true` in your intercom config to enable this feature. The default is false. Existing interactive behaviour and default headless rejection remain unchanged. Bundled skills can remain disabled with the normal Pi package resource filter.
 
@@ -16,7 +16,7 @@ Set `headlessFollowUp: true` in your intercom config to enable this feature. The
 
 ## Compatibility and installation
 
-No broker restart is required. The fork observes the existing 0.18.1 `message_receipt` and `session_left` events; it does not change their protocol. New clients can share an already-running upstream broker and old clients. **Old sender tabs retain upstream's transport-only reporting until deliberately reloaded.** Installing a package does not update code already loaded by an existing process.
+No broker restart is required. The fork observes upstream's `message_receipt` and `session_left` events; it does not change their protocol. New clients can share an already-running upstream broker and old clients. **Old sender tabs retain upstream's transport-only reporting until deliberately reloaded.** Installing a package does not update code already loaded by an existing process.
 
 Install an immutable commit of `skeaney1/pi-intercom` with Pi's git package source, and exclude the previous npm package to avoid double registration. External CLI wrappers must resolve `cli.mjs` in the configured git package rather than assuming the old npm directory.
 
